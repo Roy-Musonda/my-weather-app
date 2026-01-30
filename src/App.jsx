@@ -1,9 +1,11 @@
 import React from 'react';
 import './index.css'
 import { useEffect, useState } from 'react'
+import MainWeather from './components/MainWeather';
+import BackgroundImage from './components/BackgroundImage'
+import Header from './components/Header';
 
 const App = () => {
-  const [searchInput, setSearchInput] = useState('')
   const [weatherData, setWeatherData] = useState({})
 
   const handleSearchInput = (e) => {
@@ -27,9 +29,9 @@ const App = () => {
 
   const fetchWeather = async () => {
     try {
-      const { latitude, longitude } = await getCoordinates(searchInput)
+      const { latitude, longitude } = await getCoordinates('Los Angeles')
 
-      const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,apparent_temperature_max,precipitation_probability_max&hourly=temperature_2m,weather_code&current=temperature_2m,apparent_temperature,is_day,wind_speed_10m,weather_code&timezone=auto&start_date=2026-01-20&end_date=2026-02-03`)
+      const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&hourly=temperature_2m,wind_speed_10m,weather_code,temperature_80m,precipitation_probability&current=temperature_2m,precipitation,is_day,wind_speed_10m,weather_code`)
 
       const data = await response.json();
       setWeatherData(data)
@@ -39,11 +41,25 @@ const App = () => {
       console.log('Failed to fetch data:' ,error)
     }
   }
+
+  useEffect(() => {
+    fetchWeather()
+  }, [])
   
   return (
-    <div>
-      Weather app
+    <div className='relative min-h-screen overflow-hidden py-6 max-w-screen'>
+      <BackgroundImage />
+  
+    {/* class="bg-[url(/img/mountains.jpg)] */}
+    <div className="relative  flex flex-col justify-center items-center">
+        <Header />
+        {!weatherData.current ? <p className="text-4xl text-green-600">Loading...</p> : (
+        <MainWeather 
+          weatherData={weatherData.current}
+          cityName='Los Angeles'
+        />)}
     </div>
+  </div>
   )
 }
 
