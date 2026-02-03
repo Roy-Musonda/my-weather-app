@@ -7,10 +7,8 @@ import Header from './components/Header';
 
 const App = () => {
   const [weatherData, setWeatherData] = useState({})
-
-  const handleSearchInput = (e) => {
-    setSearchInput(e.target.value)
-  }
+  const [cities, setCities] = useState([])
+  const [currentCity, setCurrentCity] = useState('')
 
   const getCoordinates = async (cityName) => {
       const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=10&language=en&format=json`)
@@ -19,22 +17,16 @@ const App = () => {
       
       if (!data.results || data.results.length === 0) {
         throw new Error('City not found')
-      }
-
-      return {
-        latitude: data.results[0].latitude,
-        longitude: data.results[0].longitude
-      }
+      } 
+      setCities(data.results)
   }
 
-  const fetchWeather = async () => {
+  const fetchWeather = async (latitude, longitude) => {
     try {
-      const { latitude, longitude } = await getCoordinates('Los Angeles')
-
       const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&hourly=temperature_2m,wind_speed_10m,weather_code,temperature_80m,precipitation_probability&current=temperature_2m,precipitation,is_day,wind_speed_10m,weather_code`)
 
       const data = await response.json();
-      setWeatherData(data)
+      setWeatherData(data) 
       console.log(data)
     }
     catch (error) {
@@ -43,20 +35,22 @@ const App = () => {
   }
 
   useEffect(() => {
-    fetchWeather()
-  }, [])
+    if (!currentCity) {
+      return
+    }
+    fetchWeather(currentCity.latitude, currentCity.longitude)
+  }, [currentCity])
   
   return (
     <div className='relative min-h-screen overflow-hidden py-6 max-w-screen'>
       <BackgroundImage />
   
-    {/* class="bg-[url(/img/mountains.jpg)] */}
     <div className="relative  flex flex-col justify-center items-center">
-        <Header />
-        {!weatherData.current ? <p className="text-4xl text-green-600">Loading...</p> : (
+        <Header setCurrentCity={setCurrentCity} cities={cities} getCoordinates={getCoordinates} setCities={setCities}/>
+        {!weatherData.current ? <h2 className="text-4xl mb-0 text-white">Search For a city!</h2> : (
         <MainWeather 
           weatherData={weatherData.current}
-          cityName='Los Angeles'
+          cityName={currentCity.name}
         />)}
     </div>
   </div>

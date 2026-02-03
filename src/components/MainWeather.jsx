@@ -8,13 +8,16 @@ const MainWeather = ({ weatherData, cityName }) => {
 
   return (
     <div className="text-white flex flex-col items-center justify-center font-roboto">
-        <h1 className="text-2xl mb-0">{cityName}</h1>
+        {weatherData ? (
+          <>
+            <h1 className="text-2xl mb-0">{cityName}</h1>
 
-        <p>{<WeatherCondition weatherCode={weather_code} />}</p>
-        <p><WeatherCodeIcon weatherCode={weather_code} isDay={is_day === 1} size={4}/></p>
-        <p className='text-8xl'>{Math.round(temperature_2m)}°C</p>
+            <p>{<WeatherCondition weatherCode={weather_code} />}</p>
+            <p><WeatherCodeIcon weatherCode={weather_code} isDay={is_day === 1} size={4}/></p>
+            <p className='text-8xl'>{Math.round(temperature_2m)}°C</p>
 
-        <p className='text-2xl flex'><WeatherIcon name='wind' size={2.5} />{wind_speed_10m}km/h</p>
+            <p className='text-2xl flex'><WeatherIcon name='wind' size={2.5} />{wind_speed_10m}km/h</p>
+          </>) : <h2 className="text-2xl mb-0 text-white">Search For a city!</h2>}
     </div>
   )
 }
