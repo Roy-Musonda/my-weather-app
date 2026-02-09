@@ -12,7 +12,7 @@ const OptionsList = ({ cities, setCurrentCity, setCities }) => {
   return (
     <>
       <select name="results" id="results"
-        className='block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-gray-700 bg-white z-5'
+        className='block max-h-full w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-gray-700 bg-white z-5'
         onChange={handleChange} value={selectedValue}>
           <option value="Select a city" disabled hidden>{selectedValue}</option>
           {cities?.map((city, index) => (

@@ -1,9 +1,11 @@
 import React from 'react';
 import './index.css'
 import { useEffect, useState } from 'react'
+import Layout from './components/Layout'
 import MainWeather from './components/MainWeather';
 import BackgroundImage from './components/BackgroundImage'
 import Header from './components/Header';
+import HeaderBar from './components/HeaderBar'
 
 const App = () => {
   const [weatherData, setWeatherData] = useState({})
@@ -23,7 +25,7 @@ const App = () => {
 
   const fetchWeather = async (latitude, longitude) => {
     try {
-      const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&hourly=temperature_2m,wind_speed_10m,weather_code,temperature_80m,precipitation_probability&current=temperature_2m,precipitation,is_day,wind_speed_10m,weather_code`)
+      const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&timezone=auto&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&hourly=temperature_2m,wind_speed_10m,weather_code,temperature_80m,precipitation_probability&current=temperature_2m,precipitation,is_day,wind_speed_10m,weather_code`)
 
       const data = await response.json();
       setWeatherData(data) 
@@ -42,17 +44,18 @@ const App = () => {
   }, [currentCity])
   
   return (
-    <div className='relative min-h-screen overflow-hidden py-6 max-w-screen'>
+    <div className='relative min-h-screen overflow-hidden py-4 max-w-screen'>
       <BackgroundImage />
   
-    <div className="relative  flex flex-col justify-center items-center">
-        <Header setCurrentCity={setCurrentCity} cities={cities} getCoordinates={getCoordinates} setCities={setCities}/>
+    <Layout>
+        {/*<Header setCurrentCity={setCurrentCity} cities={cities} getCoordinates={getCoordinates} setCities={setCities}/>*/}
+        <HeaderBar setCurrentCity={setCurrentCity} cities={cities} getCoordinates={getCoordinates} setCities={setCities} offsetSeconds={weatherData.utc_offset_seconds}/>
         {!weatherData.current ? <h2 className="text-4xl mb-0 text-white">Search For a city!</h2> : (
         <MainWeather 
           weatherData={weatherData.current}
           cityName={currentCity.name}
         />)}
-    </div>
+    </Layout>
   </div>
   )
 }
