@@ -1,6 +1,7 @@
 import WeatherIcon from './WeatherIcon'
 import WeatherCodeIcon from './WeatherCodeIcon'
 import WeatherCondition from './WeatherCondition'
+// from previous design **
 
 const MainWeather = ({ weatherData, cityName }) => {
 

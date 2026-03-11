@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { useState } from 'react'
+// from previous design **
 
 const SearchCity = ({ getCoordinates }) => {
   const [searchTerm, setSearchTerm] = useState('')

@@ -2,6 +2,7 @@ import React from 'react'
 import SearchCity from './SearchCity'
 import { PlusIcon, User } from 'lucide-react'
 import OptionsList from './OptionsList'
+// from previous design **
 
 const Header = ({ setCities, cities, getCoordinates, setCurrentCity }) => {
 

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+// from previous design **
 
 const OptionsList = ({ cities, setCurrentCity, setCities }) => {
   const [selectedValue, setSelectedValue] = useState('Select a city')

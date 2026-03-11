@@ -4,13 +4,12 @@ import { useEffect, useState } from 'react'
 import Layout from './components/Layout'
 import MainWeather from './components/MainWeather';
 import BackgroundImage from './components/BackgroundImage'
-import Header from './components/Header';
 import HeaderBar from './components/HeaderBar'
 
 const App = () => {
   const [weatherData, setWeatherData] = useState({})
   const [cities, setCities] = useState([])
-  const [currentCity, setCurrentCity] = useState('')
+  const [currentCity, setCurrentCity] = useState({name: 'Kitwe', country: 'Zambia'})
 
   const getCoordinates = async (cityName) => {
       const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=10&language=en&format=json`)
@@ -49,7 +48,14 @@ const App = () => {
   
     <Layout>
         {/*<Header setCurrentCity={setCurrentCity} cities={cities} getCoordinates={getCoordinates} setCities={setCities}/>*/}
-        <HeaderBar setCurrentCity={setCurrentCity} cities={cities} getCoordinates={getCoordinates} setCities={setCities} offsetSeconds={weatherData.utc_offset_seconds}/>
+        <HeaderBar 
+          setCurrentCity={setCurrentCity} 
+          cities={cities} 
+          getCoordinates={getCoordinates} 
+          setCities={setCities} 
+          offsetSeconds={weatherData.utc_offset_seconds}
+          currentCity={currentCity}
+        />
         {!weatherData.current ? <h2 className="text-4xl mb-0 text-white">Search For a city!</h2> : (
         <MainWeather 
           weatherData={weatherData.current}

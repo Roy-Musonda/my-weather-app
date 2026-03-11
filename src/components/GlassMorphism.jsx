@@ -1,4 +1,5 @@
 import React from 'react'
+// from previous design **
 
 const GlassMorphism = (children) => {
   return (
